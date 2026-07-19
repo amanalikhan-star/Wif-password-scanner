@@ -1,0 +1,13 @@
+import subprocess as s
+
+val = input("Enter WiFi Name: ")
+
+result = s.run(["netsh","wlan","show", "profile", f"name={val}" , "key=clear" ] , capture_output=True , text=True)
+
+for n in result.stdout.splitlines(): # we use splitline function to split the large string output into lines and then run it through our loop
+    if "Key Content" in n:
+        print(f"Password of {val} is: " , n.split())
+        break
+
+else:
+    print("Password not found!!!, profile might not exist")
